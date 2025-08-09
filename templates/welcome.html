@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="{{ 'ar' if lang == 'ar' else 'en' }}" dir="{{ 'rtl' if lang == 'ar' else 'ltr' }}">
+<head>
+    <meta charset="UTF-8" />
+    <title>{{ 'مرحباً بك' if lang == 'ar' else 'Welcome' }}</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            text-align: center;
+            background: url("{{ url_for('static', filename='bg.png') }}") no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+        }
+        .overlay {
+            background: rgba(0, 0, 0, 0.4);
+            min-height: 95vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        h1 {
+            font-size: 48px;
+            margin: auto;
+        }
+        p {
+            font-size: 20px;
+            max-width: 900px;
+            margin-bottom: 100px;
+            line-height: 1.6;
+        }
+        .btn {
+            display: inline-block;
+            margin: 50px;
+            padding: 12px 29px;
+            background: #ff9800;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+        .btn:hover {
+            background: #945d0b;
+        }
+        footer {
+            font-size: 15px;
+            color: #ddd;
+        }
+        .lang-switch {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .lang-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            background-color: rgba(255, 255, 255, 0.8);
+            font-size: 18px;
+            transition: 0.3s;
+        }
+        .lang-btn:hover {
+            background-color: rgba(255, 255, 255, 1);
+        }
+    </style>
+</head>
+<body>
+
+<div class="lang-switch">
+    <a href="/?lang=ar"><button class="lang-btn">Ar</button></a>
+    <a href="/?lang=en"><button class="lang-btn">En</button></a>
+</div>
+
+<div class="overlay">
+    <h1>
+        {% if lang == 'ar' %} 📊موقع إدارة المصروفات {% else %} 📊 Expense management website  {% endif %}
+    </h1>
+    
+    <p>
+        {% if lang == 'ar' %}
+            هنا يمكنك إضافة مصروفاتك اليومية، تصنيفها حسب الفئة، وتتبع ميزانيتك بسهولة.
+            استمتع بتقارير ورسوم بيانية تساعدك على فهم عادات الإنفاق واتخاذ قرارات مالية أفضل.
+            كل بياناتك محفوظة وآمنة، ويمكنك الرجوع إليها في أي وقت ومن أي جهاز.
+        {% else %}
+            Here, you can easily add your daily expenses, categorize them by type, and track your budget effortlessly.
+            Enjoy detailed reports and charts that help you understand your spending habits and make better financial decisions.
+            All your data is securely stored, and you can access it anytime, from any device.
+        {% endif %}
+    </p>
+
+    <a href="/entry" class="btn">
+        {% if lang == 'ar' %} ابدأ الآن {% else %} Start Now {% endif %}
+    </a>
+
+    <footer>
+        &copy; 2025 {% if lang == 'ar' %} جميع الحقوق محفوظة {% else %} All Rights Reserved {% endif %}
+    </footer>
+</div>
+
+</body>
+</html>

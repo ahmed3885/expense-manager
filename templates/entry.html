@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Expense Entry</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    <h1>Expense Entry</h1>
+
+    <form action="/save" method="post">
+        <input type="text" id="textOnly" name="item" placeholder="Item" required>
+        <script>
+        document.getElementById("textOnly").addEventListener("input", function () {
+            this.value = this.value.replace(/[0-9]/g, '');
+        });
+        </script>
+
+        <input type="number" name="amount" placeholder="Amount" required>
+
+        <select name="category" required>
+            <option value="" disabled selected>Select Category</option>
+            <option value="Food">🍔 أكل</option>
+            <option value="Utilities">🛠️ خدمات</option>
+            <option value="Transportation">🚕 مواصلات</option>
+            <option value="Shopping">🛍️ تسوق</option>
+            <option value="Education">🎓 تعليم</option>
+            <option value="Business">🧠 مشروع</option>
+            <option value="Others">📦 أخري</option>
+        </select>
+
+        <button type="submit">Save Expense</button>
+    </form>
+
+    <hr />
+
+    <h2>Total Spent: <span id="totalAmount">0</span> EGP</h2>
+
+    <h2>All Expenses</h2>
+
+    <label for="filter">Filter by Category:</label>
+    <select id="filter">
+        <option value="All">All</option>
+    </select>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Amount</th>
+                <th>Category</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in expenses %}
+            <tr>
+                <td>{{ row['item'] }}</td>
+                <td>{{ row['amount'] }}</td>
+                <td>{{ row['category'] }}</td>
+                <td>{{ row['date'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="/download" class="btn">⬇️ Download CSV</a><br /><br />
+    <a href="/analysis" class="btn">📊 Show Analysis</a><br />
+
+    <form action="/clear" method="post" onsubmit="return confirm('Are you sure you want to delete all expenses?');">
+        <button type="submit" class="btn danger">🗑️ Clear All Expenses</button>
+    </form>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
